@@ -37,13 +37,8 @@ export function CodeSample() {
     return (
         <div className="min-w-0">
             <div className="overflow-hidden rounded-xl bg-surface">
-                <div className="flex h-10 items-center gap-1.5 px-4">
-                    {[0, 1, 2].map((i) => (
-                        <span key={i} aria-hidden className="size-2.5 rounded-full bg-background" />
-                    ))}
-                    <span className="ml-auto text-[13px] text-muted-foreground">billing.ts</span>
-                </div>
-                <pre className="overflow-x-auto px-5 pb-5 font-mono text-[13px] leading-6">
+                <p className="px-5 pt-4 text-[13px] text-muted-foreground">billing.ts</p>
+                <pre className="overflow-x-auto px-5 pt-3 pb-5 font-mono text-[13px] leading-6">
                     <code>
                         {LINES.map((line, i) => (
                             <span key={i} className="block min-h-6">

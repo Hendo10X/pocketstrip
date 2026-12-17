@@ -10,9 +10,9 @@ import { CodeSample } from "./code-sample";
 import { WebhookLog } from "./webhook-log";
 
 /*
- * Structure after sfcompute.com: a sticky text sidebar, one reading column,
- * and every section pairing a short serif heading with something working.
- * Type scale: 28px serif headings, 15px body, 13px detail.
+ * One centred reading column under a top bar. Each section opens with a
+ * centred serif heading and lead, then shows the thing working.
+ * Type scale: 40px hero, 28px headings, 15px body, 13px detail.
  */
 
 function Section({
@@ -28,8 +28,8 @@ function Section({
 }) {
     return (
         <section id={id} className="scroll-mt-20 py-16 sm:py-20">
-            <h2 className="text-[28px] leading-[1.25]">{title}</h2>
-            <p className="mt-3 max-w-[38rem] text-muted-foreground">{body}</p>
+            <h2 className="text-center text-[28px] leading-[1.25]">{title}</h2>
+            <p className="mx-auto mt-3 max-w-[34rem] text-center text-muted-foreground text-balance">{body}</p>
             <div className="mt-10">{children}</div>
         </section>
     );
@@ -75,7 +75,9 @@ function Providers() {
                                         ready ? "bg-sky" : "bg-muted-foreground",
                                     )}
                                 />
-                                <span className={ready ? "" : "text-muted-foreground"}>{feature}</span>
+                                <span className={ready ? "" : "text-muted-foreground"}>
+                                    {feature}
+                                </span>
                             </li>
                         ))}
                     </ul>
@@ -90,48 +92,44 @@ export function Landing() {
         <div className="text-[15px] leading-[1.55]">
             <SiteNav />
 
-            <div className="px-5 sm:px-8 lg:pl-56">
-                <main className="mx-auto w-full max-w-[46rem] lg:mx-0 lg:ml-8">
-                    <section className="pt-10 pb-12 sm:pt-20">
-                        <h1 className="text-[28px] leading-[1.25]">
-                            Subscription billing on the provider you already use
-                        </h1>
-                        <p className="mt-4 max-w-[38rem] text-muted-foreground">
-                            PocketStrip gives you plans, customers, renewals and feature access
-                            through one small API, running on your own Stripe or Paystack account.
-                            The money goes straight to you; the bookkeeping stops being your job.
-                        </p>
-                        <p className="mt-3 max-w-[38rem] text-muted-foreground">
-                            Create a plan, send a customer to checkout, and ask one question
-                            anywhere in your app: may they use this feature?
-                        </p>
-                        <div className="mt-7 flex flex-wrap gap-2">
-                            <Link href="/sign-up" className={buttonVariants()}>
-                                Get started
-                            </Link>
-                            <Link href="/sign-in" className={buttonVariants({ variant: "secondary" })}>
-                                Sign in
-                            </Link>
-                        </div>
-                    </section>
+            <main className="px-5 sm:px-8">
+                <section className="mx-auto max-w-[44rem] pt-12 pb-14 text-center sm:pt-24 sm:pb-16">
+                    <h1 className="text-[34px] leading-[1.15] sm:text-[44px]">
+                        Subscription billing on the provider you already use
+                    </h1>
+                    <p className="mx-auto mt-5 max-w-[34rem] text-muted-foreground text-balance">
+                        Plans, customers, renewals and feature access through one small API, running
+                        on your own Stripe or Paystack account. The money goes straight to you; the
+                        bookkeeping stops being your job.
+                    </p>
+                    <div className="mt-8 flex flex-wrap justify-center gap-2">
+                        <Link href="/sign-up" className={buttonVariants()}>
+                            Get started
+                        </Link>
+                        <Link href="/sign-in" className={buttonVariants({ variant: "secondary" })}>
+                            Sign in
+                        </Link>
+                    </div>
+                </section>
 
-                    <section
-                        aria-label="Twelve weeks of an example project"
-                        className="grid items-center gap-8 rounded-2xl bg-surface p-5 sm:p-8 md:grid-cols-[11rem_1fr]"
-                    >
-                        <Image
-                            src="/pocket.svg"
-                            alt=""
-                            width={520}
-                            height={439}
-                            priority
-                            className="mx-auto h-auto w-40 md:w-full"
-                        />
-                        <div className="min-w-0 rounded-xl bg-background p-4 sm:p-5">
-                            <SubscriptionTimeline />
-                        </div>
-                    </section>
+                <section
+                    aria-label="Twelve weeks of an example project"
+                    className="mx-auto grid max-w-5xl items-center gap-8 rounded-2xl bg-surface p-5 sm:p-10 md:grid-cols-[15rem_1fr]"
+                >
+                    <Image
+                        src="/pocket.svg"
+                        alt=""
+                        width={520}
+                        height={439}
+                        priority
+                        className="mx-auto h-auto w-40 md:w-full"
+                    />
+                    <div className="min-w-0 rounded-xl bg-background p-4 sm:p-5">
+                        <SubscriptionTimeline />
+                    </div>
+                </section>
 
+                <div className="mx-auto max-w-[46rem]">
                     <Section
                         id="revenue"
                         title="Know your revenue the moment it moves"
@@ -172,28 +170,40 @@ export function Landing() {
                         <Providers />
                     </Section>
 
-                    <section className="mt-4 rounded-2xl bg-brand px-6 py-10 sm:px-10 sm:py-12">
+                    <section className="mt-4 rounded-2xl bg-brand px-6 py-12 text-center sm:px-10 sm:py-14">
                         <h2 className="text-[28px] leading-[1.25] text-brand-foreground">
                             Run your first test checkout today
                         </h2>
-                        <p className="mt-3 max-w-[34rem] text-brand-foreground">
-                            Create an account, paste your Stripe test keys, and watch a
-                            subscription go live in a few minutes.
+                        <p className="mx-auto mt-3 max-w-[30rem] text-brand-foreground text-balance">
+                            Create an account, paste your Stripe test keys, and watch a subscription
+                            go live in a few minutes.
                         </p>
-                        <Link href="/sign-up" className={buttonVariants({ variant: "inverse", className: "mt-7" })}>
+                        <Link
+                            href="/sign-up"
+                            className={buttonVariants({
+                                variant: "inverse",
+                                className: "mt-7",
+                            })}
+                        >
                             Create an account
                         </Link>
                     </section>
 
-                    <footer className="flex flex-wrap justify-between gap-x-8 gap-y-2 py-12 text-[13px] text-muted-foreground">
-                        <span>PocketStrip, billing for developers who would rather be building.</span>
+                    <footer className="flex flex-col items-center gap-3 py-12 text-center text-[13px] text-muted-foreground">
+                        <span>
+                            PocketStrip, subscription billing for developers.
+                        </span>
                         <span className="flex gap-4">
-                            <Link href="/sign-in" className="hover:text-foreground">Sign in</Link>
-                            <Link href="/sign-up" className="hover:text-foreground">Create an account</Link>
+                            <Link href="/sign-in" className="hover:text-foreground">
+                                Sign in
+                            </Link>
+                            <Link href="/sign-up" className="hover:text-foreground">
+                                Create an account
+                            </Link>
                         </span>
                     </footer>
-                </main>
-            </div>
+                </div>
+            </main>
         </div>
     );
 }
