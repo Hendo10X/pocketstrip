@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="iso" viewBox="0 0 520 439" width="520" height="439" role="img" aria-label="An open tray holding three cards, the front one orange">
+<svg xmlns="http://www.w3.org/2000/svg" class="iso" viewBox="0 0 520 439" width="520" height="439" role="img" aria-label="An open tray holding three cards, the front one blue">
 <style>
   .iso {
     --iso-surface: #ffffff;
     --iso-ink: #19171c;
-    --iso-accent: #ff6a1a;
+    --iso-accent: #01b2fd;
     --iso-top: var(--iso-surface);
     --iso-left: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 3%);
     --iso-right: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 7%);

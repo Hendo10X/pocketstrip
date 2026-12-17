@@ -7,9 +7,9 @@
  *
  * Structure after sfcompute.com: a quiet text sidebar, one calm content
  * column, regular-weight serif headlines, plenty of air. Surfaces separate by
- * tone, never by borders or dividers. Orange is the only primary colour and
- * is spent on the next step. Jitter's purple, sky and lime appear only as
- * small status and highlight accents. Two greys. No opacity variants.
+ * tone, never by borders or dividers. Lemon green is the action colour, spent
+ * on the next step; it is too light to carry data or text on white. Jitter's
+ * sky and purple carry data and status. Two greys. No opacity variants.
  */
 
 @theme inline {
@@ -26,7 +26,8 @@
     --color-brand-foreground: var(--brand-foreground);
     --color-purple: var(--purple);
     --color-sky: var(--sky);
-    --color-lime: var(--lime);
+    --color-sky-tint: var(--sky-tint);
+    --color-purple-tint: var(--purple-tint);
     --color-danger: var(--danger);
 
     /* shadcn roles, mapped onto the palette above */
@@ -44,7 +45,7 @@
     --color-destructive: var(--danger);
     --color-border: var(--hairline);
     --color-input: var(--surface);
-    --color-ring: var(--brand);
+    --color-ring: var(--foreground);
 
 
     /* Two corner sizes: controls and surfaces. */
@@ -64,12 +65,13 @@
     --muted-foreground: #6e6d73;
     --hairline: #ebebed;
 
-    --brand: #ff6a1a;
+    --brand: #c6ff00;
     --brand-foreground: #19171c;
 
     --purple: #7a40ed;
     --sky: #01b2fd;
-    --lime: #f5ff63;
+    --sky-tint: #e6f4ff;
+    --purple-tint: #f2ecfd;
     --danger: #dc2626;
 }
 
@@ -98,7 +100,7 @@
         text-wrap: pretty;
     }
     ::selection {
-        background: var(--lime);
+        background: var(--brand);
         color: var(--foreground);
     }
 }

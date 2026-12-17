@@ -2,14 +2,16 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-// Orange is reserved for the next step (variant "default"). Everything else
+// Lemon is reserved for the next step (variant "default"). Everything else
 // steps down in emphasis: secondary on the surface tone, ghost on nothing.
+// "inverse" is for actions that sit on a lemon surface.
 const buttonVariants = cva(
     "group/button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md font-medium whitespace-nowrap outline-none select-none transition-[background-color,color,filter,scale] duration-150 ease-[var(--ease-out)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:not-disabled:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     {
         variants: {
             variant: {
                 default: "bg-brand text-brand-foreground hover:brightness-95",
+                inverse: "bg-foreground text-background hover:brightness-125",
                 secondary: "bg-surface text-foreground hover:brightness-[0.97]",
                 ghost: "text-foreground hover:bg-surface",
                 destructive: "bg-danger text-white hover:brightness-95",

@@ -113,7 +113,7 @@ export function ConnectDialog({
                             <input
                                 type="checkbox"
                                 name="isDefault"
-                                className="size-4 accent-[var(--brand)]"
+                                className="size-4 accent-[var(--foreground)]"
                             />
                             Use {name} for new checkouts
                         </label>

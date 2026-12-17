@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-// A native <select> that matches Input: filled, borderless, orange focus ring.
+// A native <select> that matches Input: filled, borderless, dark focus ring.
 function NativeSelect({ className, children, ...props }: React.ComponentProps<"select">) {
     return (
         <select

@@ -16,7 +16,7 @@ export type BillingStatus = SubscriptionStatus | InvoiceStatus;
 
 /**
  * Each tone has exactly one meaning: good is sky, trial is purple, needs
- * attention is red, finished is grey. Orange is never a status.
+ * attention is red, finished is grey. Lemon is never a status.
  */
 type Tone = "good" | "trial" | "attention" | "finished";
 

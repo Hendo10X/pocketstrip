@@ -1,146 +1,199 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import { Logo } from "@/components/logo";
+import { SiteNav } from "./site-nav";
+import { SubscriptionTimeline } from "./subscription-timeline";
+import { RevenueChart } from "./revenue-chart";
+import { RenewalDemo } from "./renewal-demo";
+import { CodeSample } from "./code-sample";
+import { WebhookLog } from "./webhook-log";
 
 /*
- * Landing page type scale: 40px serif headline, 16px body and section names,
- * 14px for the small print. Sections separate by space alone.
+ * Structure after sfcompute.com: a sticky text sidebar, one reading column,
+ * and every section pairing a short serif heading with something working.
+ * Type scale: 28px serif headings, 15px body, 13px detail.
  */
 
-const CONCEPTS = [
-    {
-        name: "Plans",
-        body: "What you sell: a price, how often it bills, an optional trial, and the features it unlocks.",
-    },
-    {
-        name: "Customers",
-        body: "The people paying you, created from your app or from the dashboard.",
-    },
-    {
-        name: "Subscriptions",
-        body: "Started, renewed, failed and cancelled for you, straight from your provider's webhooks.",
-    },
-    {
-        name: "Access",
-        body: "One call tells your app whether a customer can use a feature, and how much of it.",
-    },
-];
-
-const GUARANTEES = [
-    "Renewals land on the right day, even when a month is shorter.",
-    "Every webhook is verified, and a retried one is never counted twice.",
-    "Provider keys are checked when you add them and encrypted before they're stored.",
-    "Stripe and Paystack sit behind the same API, so switching is a setting.",
-];
-
-const EXAMPLE = `const { hasAccess, limit } = await pocket.access(customerId, "seats");`;
-
-function Header() {
+function Section({
+    id,
+    title,
+    children,
+    body,
+}: {
+    id: string;
+    title: string;
+    body: React.ReactNode;
+    children: React.ReactNode;
+}) {
     return (
-        <header className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5 sm:px-8">
-            <Logo />
-            <nav className="flex items-center gap-1">
-                <Link href="/sign-in" className={buttonVariants({ variant: "ghost", size: "sm" })}>
-                    Sign in
-                </Link>
-                <Link href="/sign-up" className={buttonVariants({ size: "sm" })}>
-                    Get started
-                </Link>
-            </nav>
-        </header>
+        <section id={id} className="scroll-mt-20 py-16 sm:py-20">
+            <h2 className="text-[28px] leading-[1.25]">{title}</h2>
+            <p className="mt-3 max-w-[38rem] text-muted-foreground">{body}</p>
+            <div className="mt-10">{children}</div>
+        </section>
     );
 }
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
-    return <h2 className="mb-6 font-sans text-base font-medium">{children}</h2>;
+const PROVIDERS = [
+    {
+        name: "Stripe",
+        region: "Cards and wallets worldwide",
+        features: [
+            ["Hosted checkout", true],
+            ["Automatic renewals", true],
+            ["Failed payments marked past due", true],
+            ["Cancel now or at period end", true],
+        ],
+    },
+    {
+        name: "Paystack",
+        region: "Cards and bank payments across Africa",
+        features: [
+            ["Hosted checkout", true],
+            ["Failed payments marked past due", true],
+            ["Cancel a subscription", true],
+            ["Automatic renewals, coming next", false],
+        ],
+    },
+] as const;
+
+function Providers() {
+    return (
+        <div className="grid gap-2 sm:grid-cols-2">
+            {PROVIDERS.map((provider) => (
+                <div key={provider.name} className="rounded-xl bg-surface p-5">
+                    <p className="font-medium">{provider.name}</p>
+                    <p className="text-[13px] text-muted-foreground">{provider.region}</p>
+                    <ul className="mt-5 flex flex-col gap-2 text-[13px]">
+                        {provider.features.map(([feature, ready]) => (
+                            <li key={feature} className="flex items-center gap-2">
+                                <span
+                                    aria-hidden
+                                    className={cn(
+                                        "size-2 shrink-0 rounded-full",
+                                        ready ? "bg-sky" : "bg-muted-foreground",
+                                    )}
+                                />
+                                <span className={ready ? "" : "text-muted-foreground"}>{feature}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
+    );
 }
 
 export function Landing() {
     return (
-        <div className="text-base">
-            <Header />
+        <div className="text-[15px] leading-[1.55]">
+            <SiteNav />
 
-            <main className="mx-auto w-full max-w-5xl px-5 sm:px-8">
-                <section className="grid items-center gap-10 pt-12 pb-20 md:grid-cols-[1fr_minmax(0,26rem)] md:pt-24 md:pb-28">
-                    <div className="max-w-[34rem]">
-                        <h1 className="text-[34px] leading-[1.15] sm:text-[40px]">
-                            Subscription billing on the payment provider you already use
+            <div className="px-5 sm:px-8 lg:pl-56">
+                <main className="mx-auto w-full max-w-[46rem] lg:mx-0 lg:ml-8">
+                    <section className="pt-10 pb-12 sm:pt-20">
+                        <h1 className="text-[28px] leading-[1.25]">
+                            Subscription billing on the provider you already use
                         </h1>
-                        <p className="mt-5 text-muted-foreground">
-                            PocketStrip handles plans, customers, renewals and feature access
-                            through one small API, on top of Stripe or Paystack. Your provider
-                            keeps the money; you keep your weekends.
+                        <p className="mt-4 max-w-[38rem] text-muted-foreground">
+                            PocketStrip gives you plans, customers, renewals and feature access
+                            through one small API, running on your own Stripe or Paystack account.
+                            The money goes straight to you; the bookkeeping stops being your job.
                         </p>
-                        <div className="mt-8 flex flex-wrap gap-2">
-                            <Link href="/sign-up" className={buttonVariants({ size: "lg" })}>
+                        <p className="mt-3 max-w-[38rem] text-muted-foreground">
+                            Create a plan, send a customer to checkout, and ask one question
+                            anywhere in your app: may they use this feature?
+                        </p>
+                        <div className="mt-7 flex flex-wrap gap-2">
+                            <Link href="/sign-up" className={buttonVariants()}>
                                 Get started
                             </Link>
-                            <Link
-                                href="/sign-in"
-                                className={buttonVariants({ variant: "secondary", size: "lg" })}
-                            >
+                            <Link href="/sign-in" className={buttonVariants({ variant: "secondary" })}>
                                 Sign in
                             </Link>
                         </div>
-                    </div>
-                    <Image
-                        src="/pocket.svg"
-                        alt=""
-                        width={520}
-                        height={439}
-                        priority
-                        className="mx-auto h-auto w-full max-w-[22rem] md:max-w-none"
-                    />
-                </section>
+                    </section>
 
-                <section className="pb-20 md:pb-28">
-                    <SectionTitle>Four ideas, and that&apos;s the whole model</SectionTitle>
-                    <dl className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-                        {CONCEPTS.map((concept) => (
-                            <div key={concept.name}>
-                                <dt className="font-medium">{concept.name}</dt>
-                                <dd className="mt-1 text-muted-foreground">{concept.body}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                </section>
+                    <section
+                        aria-label="Twelve weeks of an example project"
+                        className="grid items-center gap-8 rounded-2xl bg-surface p-5 sm:p-8 md:grid-cols-[11rem_1fr]"
+                    >
+                        <Image
+                            src="/pocket.svg"
+                            alt=""
+                            width={520}
+                            height={439}
+                            priority
+                            className="mx-auto h-auto w-40 md:w-full"
+                        />
+                        <div className="min-w-0 rounded-xl bg-background p-4 sm:p-5">
+                            <SubscriptionTimeline />
+                        </div>
+                    </section>
 
-                <section className="pb-20 md:pb-28">
-                    <SectionTitle>Gate a feature with one call</SectionTitle>
-                    <pre className="overflow-x-auto rounded-xl bg-surface p-5 font-mono text-sm leading-relaxed sm:p-6">
-                        <code>{EXAMPLE}</code>
-                    </pre>
-                </section>
+                    <Section
+                        id="revenue"
+                        title="Know your revenue the moment it moves"
+                        body="Monthly recurring revenue, trials and new subscriptions are worked out from real payment events, so the number on your dashboard is the number in your bank."
+                    >
+                        <RevenueChart />
+                    </Section>
 
-                <section className="pb-20 md:pb-28">
-                    <SectionTitle>Careful about the parts that usually break</SectionTitle>
-                    <ul className="flex max-w-[40rem] flex-col gap-3 text-muted-foreground">
-                        {GUARANTEES.map((line) => (
-                            <li key={line} className="flex gap-3">
-                                <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-brand" />
-                                {line}
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+                    <Section
+                        id="renewals"
+                        title="Renewals that land on the right day"
+                        body="Month-end subscriptions are where homemade billing slips. A customer who signs up on the 31st should never be charged in the wrong month."
+                    >
+                        <RenewalDemo />
+                    </Section>
 
-                <section className="rounded-2xl bg-surface px-6 py-12 text-center sm:px-12 sm:py-16">
-                    <h2 className="text-[40px] leading-[1.15]">Run a test checkout today</h2>
-                    <p className="mx-auto mt-4 max-w-[36rem] text-muted-foreground">
-                        Create an account, paste your Stripe test keys, and watch a subscription
-                        go live in a few minutes.
-                    </p>
-                    <Link href="/sign-up" className={buttonVariants({ size: "lg", className: "mt-8" })}>
-                        Get started
-                    </Link>
-                </section>
-            </main>
+                    <Section
+                        id="access"
+                        title="Gate any feature with one call"
+                        body="Plans carry the features they unlock, with limits where you need them. Your server asks PocketStrip, and the answer follows the subscription automatically."
+                    >
+                        <CodeSample />
+                    </Section>
 
-            <footer className="mx-auto flex w-full max-w-5xl flex-wrap justify-between gap-4 px-5 py-10 text-sm text-muted-foreground sm:px-8">
-                <span>PocketStrip</span>
-                <span>Billing for developers who would rather be building.</span>
-            </footer>
+                    <Section
+                        id="webhooks"
+                        title="Every webhook, counted exactly once"
+                        body="Each delivery is verified with your provider's signing secret and remembered, so a retried event can't record a payment twice."
+                    >
+                        <WebhookLog />
+                    </Section>
+
+                    <Section
+                        id="providers"
+                        title="Bring the provider you already use"
+                        body="Keys are checked with the provider when you add them, then encrypted before they're stored. Switching providers is a setting, not a rewrite."
+                    >
+                        <Providers />
+                    </Section>
+
+                    <section className="mt-4 rounded-2xl bg-brand px-6 py-10 sm:px-10 sm:py-12">
+                        <h2 className="text-[28px] leading-[1.25] text-brand-foreground">
+                            Run your first test checkout today
+                        </h2>
+                        <p className="mt-3 max-w-[34rem] text-brand-foreground">
+                            Create an account, paste your Stripe test keys, and watch a
+                            subscription go live in a few minutes.
+                        </p>
+                        <Link href="/sign-up" className={buttonVariants({ variant: "inverse", className: "mt-7" })}>
+                            Create an account
+                        </Link>
+                    </section>
+
+                    <footer className="flex flex-wrap justify-between gap-x-8 gap-y-2 py-12 text-[13px] text-muted-foreground">
+                        <span>PocketStrip, billing for developers who would rather be building.</span>
+                        <span className="flex gap-4">
+                            <Link href="/sign-in" className="hover:text-foreground">Sign in</Link>
+                            <Link href="/sign-up" className="hover:text-foreground">Create an account</Link>
+                        </span>
+                    </footer>
+                </main>
+            </div>
         </div>
     );
 }
