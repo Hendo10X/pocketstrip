@@ -1,33 +1,16 @@
-import type { Metadata } from "next";
-import {
-    Geist,
-    Geist_Mono,
-    Hedvig_Letters_Serif,
-    Zalando_Sans,
-} from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistSerif } from "geist/font/serif";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { QueryProvider } from "@/lib/query-client";
 
-const zalandoSans = Zalando_Sans({
+// Geist Serif carries titles and key numbers; Instrument Sans everything else.
+const instrumentSans = Instrument_Sans({
     subsets: ["latin"],
-    variable: "--font-zalando",
-});
-
-const hedvigSerif = Hedvig_Letters_Serif({
-    subsets: ["latin"],
-    variable: "--font-hedvig-serif",
-});
-
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
+    variable: "--font-instrument-sans",
 });
 
 export const metadata: Metadata = {
@@ -36,39 +19,33 @@ export const metadata: Metadata = {
         template: "%s · PocketStrip",
     },
     description:
-        "Developer-first subscription billing. Plans, customers, and recurring payments through one clean API.",
+        "Subscription billing on the payment provider you already use. Plans, customers, subscriptions and access checks through one small API.",
 };
 
-// Dark is the default; apply a saved "light" choice before first paint.
-const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
+export const viewport: Viewport = {
+    themeColor: "#ffffff",
+    width: "device-width",
+    initialScale: 1,
+};
 
-export default function RootLayout({
-    children,
-}: Readonly<{
-    children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html
             lang="en"
-            suppressHydrationWarning
             className={cn(
-                "dark h-full antialiased font-sans",
-                zalandoSans.variable,
-                hedvigSerif.variable,
-                geistSans.variable,
-                geistMono.variable,
+                "h-full antialiased",
+                instrumentSans.variable,
+                GeistSerif.variable,
+                GeistMono.variable,
             )}
         >
-            <head>
-                <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-            </head>
-            <body className="flex min-h-full flex-col">
+            <body className="min-h-full">
                 <QueryProvider>{children}</QueryProvider>
                 <Toaster
-                    position="bottom-right"
+                    position="bottom-center"
                     toastOptions={{
                         classNames: {
-                            toast: "!rounded-none !border !border-border !bg-popover !text-popover-foreground !font-sans !shadow-none",
+                            toast: "!rounded-xl !border-0 !bg-foreground !text-background !font-sans !text-[14px] !shadow-none",
                         },
                     }}
                 />

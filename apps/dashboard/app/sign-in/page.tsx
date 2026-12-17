@@ -1,86 +1,25 @@
-"use client";
-
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { toast } from "sonner";
-import { authClient } from "@/lib/auth-client";
-import { AuthShell } from "@/components/auth-shell";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { PasswordField } from "@/components/password-field";
+import { AuthLayout } from "@/features/auth/auth-layout";
+import { SignInForm } from "@/features/auth/sign-in-form";
+
+export const metadata: Metadata = { title: "Sign in" };
 
 export default function SignInPage() {
-    const router = useRouter();
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [isSubmitting, setIsSubmitting] = useState(false);
-
-    async function handleSubmit(e: React.FormEvent) {
-        e.preventDefault();
-        setIsSubmitting(true);
-
-        const { error } = await authClient.signIn.email({ email, password });
-
-        setIsSubmitting(false);
-
-        if (error) {
-            toast.error(error.message ?? "Invalid email or password");
-            return;
-        }
-
-        router.push("/dashboard");
-    }
-
     return (
-        <AuthShell
+        <AuthLayout
             title="Welcome back"
             subtitle="Sign in to manage your plans, customers and payments."
             footer={
                 <>
-                    Don&apos;t have an account?{" "}
-                    <Link
-                        href="/sign-up"
-                        className="font-medium text-foreground underline underline-offset-4"
-                    >
-                        Sign up
+                    New to PocketStrip?{" "}
+                    <Link href="/sign-up" className="text-foreground underline underline-offset-4">
+                        Create an account
                     </Link>
                 </>
             }
         >
-            <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-2">
-                    <Label htmlFor="email" className="text-[12px]">
-                        Email
-                    </Label>
-                    <Input
-                        id="email"
-                        type="email"
-                        placeholder="john@example.com"
-                        className="h-10 text-[13px]"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        autoFocus
-                    />
-                </div>
-
-                <div className="space-y-2">
-                    <Label htmlFor="password" className="text-[12px]">
-                        Password
-                    </Label>
-                    <PasswordField value={password} onChange={setPassword} />
-                </div>
-
-                <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="h-10 w-full text-[13px]"
-                >
-                    {isSubmitting ? "Signing in…" : "Sign in"}
-                </Button>
-            </form>
-        </AuthShell>
+            <SignInForm />
+        </AuthLayout>
     );
 }

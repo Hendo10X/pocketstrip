@@ -2,194 +2,128 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
- * Design system — after Midday (midday.ai):
- * near-black canvas, 1px hairline borders, sharp corners, no shadows,
- * a serif display face for headlines, quiet greys for secondary text.
- * The lime brand accent is reserved for a few marks and buttons.
+ * PocketStrip design system.
+ *
+ * Structure after sfcompute.com: a quiet text sidebar, one calm content
+ * column, regular-weight serif headlines, plenty of air. Surfaces separate by
+ * tone, never by borders or dividers. Orange is the only primary colour and
+ * is spent on the next step. Jitter's purple, sky and lime appear only as
+ * small status and highlight accents. Two greys. No opacity variants.
  */
 
 @theme inline {
+    --font-sans: var(--font-instrument-sans);
+    --font-serif: var(--font-geist-serif);
+    --font-mono: var(--font-geist-mono);
+
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-    --font-sans: var(--font-sans);
-    --font-geist: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
-    --font-display: var(--font-hedvig-serif);
-    --font-heading: var(--font-hedvig-serif);
+    --color-surface: var(--surface);
+    --color-muted-foreground: var(--muted-foreground);
 
     --color-brand: var(--brand);
     --color-brand-foreground: var(--brand-foreground);
+    --color-purple: var(--purple);
+    --color-sky: var(--sky);
+    --color-lime: var(--lime);
+    --color-danger: var(--danger);
 
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
+    /* shadcn roles, mapped onto the palette above */
+    --color-card: var(--surface);
+    --color-card-foreground: var(--foreground);
+    --color-popover: var(--background);
+    --color-popover-foreground: var(--foreground);
+    --color-primary: var(--brand);
+    --color-primary-foreground: var(--brand-foreground);
+    --color-secondary: var(--surface);
+    --color-secondary-foreground: var(--foreground);
+    --color-muted: var(--surface);
+    --color-accent: var(--surface);
+    --color-accent-foreground: var(--foreground);
+    --color-destructive: var(--danger);
+    --color-border: var(--hairline);
+    --color-input: var(--surface);
+    --color-ring: var(--brand);
 
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
 
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
+    /* Two corner sizes: controls and surfaces. */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
 
-    /* Sharp corners everywhere: every rounded-* token resolves to 0. */
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 :root {
-    --radius: 0rem;
-    --header-height: 56px;
+    --background: #ffffff;
+    --foreground: #19171c;
+    --surface: #f5f5f6;
+    --muted-foreground: #6e6d73;
+    --hairline: #ebebed;
 
-    --font-sans: var(--font-zalando);
-    --font-mono: var(--font-geist-mono);
+    --brand: #ff6a1a;
+    --brand-foreground: #19171c;
 
-    --brand: #c6ff00;
-    --brand-foreground: #0d0d0d;
-
-    /* Light */
-    --background: #fcfcfc;
-    --foreground: #121212;
-    --card: #ffffff;
-    --card-foreground: #121212;
-    --popover: #ffffff;
-    --popover-foreground: #121212;
-    --primary: #121212;
-    --primary-foreground: #fafafa;
-    --secondary: #f2f2f2;
-    --secondary-foreground: #121212;
-    --muted: #f2f2f2;
-    --muted-foreground: #6b6b6b;
-    --accent: #f2f2f2;
-    --accent-foreground: #121212;
-    --destructive: #d93636;
-    --border: #e6e6e6;
-    --input: #e6e6e6;
-    --ring: #a3a3a3;
-
-    --chart-1: #121212;
-    --chart-2: #6b6b6b;
-    --chart-3: #a3a3a3;
-    --chart-4: #d4d4d4;
-    --chart-5: #ededed;
-
-    --sidebar: #fcfcfc;
-    --sidebar-foreground: #121212;
-    --sidebar-primary: #121212;
-    --sidebar-primary-foreground: #fafafa;
-    --sidebar-accent: #f2f2f2;
-    --sidebar-accent-foreground: #121212;
-    --sidebar-border: #e6e6e6;
-    --sidebar-ring: #a3a3a3;
-}
-
-.dark {
-    --background: #0d0d0d;
-    --foreground: #fafafa;
-    --card: #121212;
-    --card-foreground: #fafafa;
-    --popover: #121212;
-    --popover-foreground: #fafafa;
-    --primary: #fafafa;
-    --primary-foreground: #121212;
-    --secondary: #1c1c1c;
-    --secondary-foreground: #fafafa;
-    --muted: #1c1c1c;
-    --muted-foreground: #878787;
-    --accent: #1c1c1c;
-    --accent-foreground: #fafafa;
-    --destructive: #f26d6d;
-    --border: #232323;
-    --input: #2a2a2a;
-    --ring: #4a4a4a;
-
-    --chart-1: #fafafa;
-    --chart-2: #878787;
-    --chart-3: #4a4a4a;
-    --chart-4: #2a2a2a;
-    --chart-5: #1c1c1c;
-
-    --sidebar: #0d0d0d;
-    --sidebar-foreground: #fafafa;
-    --sidebar-primary: #fafafa;
-    --sidebar-primary-foreground: #121212;
-    --sidebar-accent: #1c1c1c;
-    --sidebar-accent-foreground: #fafafa;
-    --sidebar-border: #232323;
-    --sidebar-ring: #4a4a4a;
+    --purple: #7a40ed;
+    --sky: #01b2fd;
+    --lime: #f5ff63;
+    --danger: #dc2626;
 }
 
 @layer base {
     * {
-        @apply border-border outline-ring/50;
-    }
-    body {
-        @apply bg-background text-foreground;
-        font-family: var(--font-sans);
-        font-size: 13px;
-        line-height: 22px;
+        @apply border-border outline-ring;
     }
     html {
         @apply font-sans;
+        -webkit-tap-highlight-color: transparent;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-size: 14px;
+        line-height: 1.55;
+    }
+    h1,
+    h2,
+    h3 {
+        @apply font-serif;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-wrap: balance;
+    }
+    p {
+        text-wrap: pretty;
+    }
+    ::selection {
+        background: var(--lime);
+        color: var(--foreground);
     }
 }
 
-@layer utilities {
-    /* Hairline grid, used behind marketing sections and auth panels. */
-    .bg-grid {
-        background-image:
-            linear-gradient(to right, var(--border) 1px, transparent 1px),
-            linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-        background-size: 48px 48px;
-    }
-
-    /* Fades a grid/background out toward the edges. */
-    .mask-fade {
-        mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+/*
+ * Dialog content arrives by moving into place, not by fading in. Centering
+ * uses Tailwind's separate `translate` property, so only `transform` animates.
+ */
+@keyframes dialog-in {
+    from {
+        transform: translateY(8px) scale(0.97);
     }
 }
 
-/* Money moving along the hub diagram's connector lines. */
-@keyframes flow {
+@keyframes dialog-out {
     to {
-        stroke-dashoffset: -24;
+        transform: translateY(4px) scale(0.98);
     }
-}
-
-.animate-flow {
-    animation: flow 1.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .animate-flow {
-        animation: none;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
     }
 }
