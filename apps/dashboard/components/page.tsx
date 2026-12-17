@@ -1,8 +1,9 @@
 import { cn } from "@/lib/utils";
 
 /*
- * Page building blocks. The type scale has three sizes: 28px serif titles
- * (and key numbers), 14px body, 13px for supporting detail. Hierarchy beyond
+ * Page building blocks, matching the landing page: a centred serif title
+ * with its lead and action beneath, then left-aligned content. Sizes: 36px
+ * page titles, 22px section titles, 28px key numbers, 14px body, 13px detail. Hierarchy beyond
  * that comes from weight, colour and space — never from borders or dividers.
  */
 
@@ -16,14 +17,16 @@ export function PageHeader({
     action?: React.ReactNode;
 }) {
     return (
-        <header className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-            <div className="min-w-0 max-w-[56ch]">
-                <h1 className="text-[28px] leading-[1.2] break-words">{title}</h1>
-                {description && (
-                    <p className="mt-2 text-muted-foreground">{description}</p>
-                )}
-            </div>
-            {action}
+        <header className="mb-12 flex flex-col items-center text-center">
+            <h1 className="max-w-full text-[30px] leading-[1.2] break-words sm:text-[36px]">
+                {title}
+            </h1>
+            {description && (
+                <p className="mt-3 max-w-[34rem] text-balance text-muted-foreground">
+                    {description}
+                </p>
+            )}
+            {action && <div className="mt-6">{action}</div>}
         </header>
     );
 }
@@ -41,8 +44,8 @@ export function Section({
 }) {
     return (
         <section className={cn("mt-12 first:mt-0", className)}>
-            <div className="mb-3 flex items-baseline justify-between gap-4">
-                <h2 className="font-sans font-medium">{title}</h2>
+            <div className="mb-4 flex items-baseline justify-between gap-4">
+                <h2 className="text-[22px] leading-[1.3]">{title}</h2>
                 {aside}
             </div>
             {children}

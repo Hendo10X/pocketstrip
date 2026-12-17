@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
@@ -29,7 +28,9 @@ function Section({
     return (
         <section id={id} className="scroll-mt-20 py-16 sm:py-20">
             <h2 className="text-center text-[28px] leading-[1.25]">{title}</h2>
-            <p className="mx-auto mt-3 max-w-[34rem] text-center text-muted-foreground text-balance">{body}</p>
+            <p className="mx-auto mt-3 max-w-[34rem] text-center text-muted-foreground text-balance">
+                {body}
+            </p>
             <div className="mt-10">{children}</div>
         </section>
     );
@@ -114,17 +115,9 @@ export function Landing() {
 
                 <section
                     aria-label="Twelve weeks of an example project"
-                    className="mx-auto grid max-w-5xl items-center gap-8 rounded-2xl bg-surface p-5 sm:p-10 md:grid-cols-[15rem_1fr]"
+                    className="mx-auto max-w-5xl rounded-2xl bg-surface p-2 sm:p-3"
                 >
-                    <Image
-                        src="/pocket.svg"
-                        alt=""
-                        width={520}
-                        height={439}
-                        priority
-                        className="mx-auto h-auto w-40 md:w-full"
-                    />
-                    <div className="min-w-0 rounded-xl bg-background p-4 sm:p-5">
+                    <div className="min-w-0 rounded-xl bg-background p-5 sm:p-8">
                         <SubscriptionTimeline />
                     </div>
                 </section>
@@ -190,9 +183,7 @@ export function Landing() {
                     </section>
 
                     <footer className="flex flex-col items-center gap-3 py-12 text-center text-[13px] text-muted-foreground">
-                        <span>
-                            PocketStrip, subscription billing for developers.
-                        </span>
+                        <span>PocketStrip, subscription billing for developers.</span>
                         <span className="flex gap-4">
                             <Link href="/sign-in" className="hover:text-foreground">
                                 Sign in
