@@ -7,6 +7,9 @@ import { RevenueChart } from "./revenue-chart";
 import { RenewalDemo } from "./renewal-demo";
 import { CodeSample } from "./code-sample";
 import { WebhookLog } from "./webhook-log";
+import { LifecycleDemo } from "./lifecycle-demo";
+import { AccessPlayground } from "./access-playground";
+import { Faq } from "./faq";
 
 /*
  * One centred reading column under a top bar. Each section opens with a
@@ -88,6 +91,91 @@ function Providers() {
     );
 }
 
+const STEPS = [
+    {
+        title: "Connect your provider",
+        body: "Paste your Stripe or Paystack keys. PocketStrip checks them and starts listening for payment events.",
+    },
+    {
+        title: "Describe your plans",
+        body: "A price, how often it bills, and the features each plan unlocks, with limits where you need them.",
+    },
+    {
+        title: "Ask before you serve",
+        body: "One call tells your app whether a customer may use a feature, and how much of it.",
+    },
+];
+
+function HowItWorks() {
+    return (
+        <section aria-label="How it works" className="mx-auto max-w-5xl pt-14 sm:pt-20">
+            <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
+                {STEPS.map((step) => (
+                    <li key={step.title}>
+                        <h2 className="text-[20px] leading-[1.3]">{step.title}</h2>
+                        <p className="mt-2 text-muted-foreground">{step.body}</p>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
+
+const FOOTER = [
+    {
+        heading: "Product",
+        links: [
+            { label: "Revenue", href: "#revenue" },
+            { label: "Lifecycle", href: "#lifecycle" },
+            { label: "Renewals", href: "#renewals" },
+            { label: "Access checks", href: "#access" },
+        ],
+    },
+    {
+        heading: "Reliability",
+        links: [
+            { label: "Webhooks", href: "#webhooks" },
+            { label: "Providers", href: "#providers" },
+            { label: "Questions", href: "#faq" },
+        ],
+    },
+    {
+        heading: "Account",
+        links: [
+            { label: "Sign in", href: "/sign-in" },
+            { label: "Create an account", href: "/sign-up" },
+        ],
+    },
+];
+
+function Footer() {
+    return (
+        <footer className="grid gap-x-8 gap-y-8 py-14 text-[13px] sm:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div>
+                <p className="font-medium">PocketStrip</p>
+                <p className="mt-1 text-muted-foreground">Subscription billing for developers.</p>
+            </div>
+            {FOOTER.map((group) => (
+                <div key={group.heading}>
+                    <p className="font-medium">{group.heading}</p>
+                    <ul className="mt-2 flex flex-col gap-1.5">
+                        {group.links.map((link) => (
+                            <li key={link.label}>
+                                <Link
+                                    href={link.href}
+                                    className="text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                                >
+                                    {link.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </footer>
+    );
+}
+
 export function Landing() {
     return (
         <div className="text-[15px] leading-[1.55]">
@@ -122,6 +210,8 @@ export function Landing() {
                     </div>
                 </section>
 
+                <HowItWorks />
+
                 <div className="mx-auto max-w-[46rem]">
                     <Section
                         id="revenue"
@@ -129,6 +219,14 @@ export function Landing() {
                         body="Monthly recurring revenue, trials and new subscriptions are worked out from real payment events, so the number on your dashboard is the number in your bank."
                     >
                         <RevenueChart />
+                    </Section>
+
+                    <Section
+                        id="lifecycle"
+                        title="Every subscription has one clear status"
+                        body="Each event from your provider moves a subscription along, and access follows the status. Try it: send a few events and watch what gets recorded."
+                    >
+                        <LifecycleDemo />
                     </Section>
 
                     <Section
@@ -142,9 +240,12 @@ export function Landing() {
                     <Section
                         id="access"
                         title="Gate any feature with one call"
-                        body="Plans carry the features they unlock, with limits where you need them. Your server asks PocketStrip, and the answer follows the subscription automatically."
+                        body="Plans carry the features they unlock, with limits where you need them. Build a plan below, then ask about it the way your server would."
                     >
-                        <CodeSample />
+                        <AccessPlayground />
+                        <div className="mt-2">
+                            <CodeSample />
+                        </div>
                     </Section>
 
                     <Section
@@ -161,6 +262,14 @@ export function Landing() {
                         body="Keys are checked with the provider when you add them, then encrypted before they're stored. Switching providers is a setting, not a rewrite."
                     >
                         <Providers />
+                    </Section>
+
+                    <Section
+                        id="faq"
+                        title="Questions people ask first"
+                        body="Short, plain answers about money, providers and what happens when things go wrong."
+                    >
+                        <Faq />
                     </Section>
 
                     <section className="mt-4 rounded-2xl bg-brand px-6 py-12 text-center sm:px-10 sm:py-14">
@@ -182,17 +291,7 @@ export function Landing() {
                         </Link>
                     </section>
 
-                    <footer className="flex flex-col items-center gap-3 py-12 text-center text-[13px] text-muted-foreground">
-                        <span>PocketStrip, subscription billing for developers.</span>
-                        <span className="flex gap-4">
-                            <Link href="/sign-in" className="hover:text-foreground">
-                                Sign in
-                            </Link>
-                            <Link href="/sign-up" className="hover:text-foreground">
-                                Create an account
-                            </Link>
-                        </span>
-                    </footer>
+                    <Footer />
                 </div>
             </main>
         </div>

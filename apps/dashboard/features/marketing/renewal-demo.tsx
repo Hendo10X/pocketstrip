@@ -18,7 +18,11 @@ const CASES = [
 ] as const;
 
 const format = (d: Date, year = true) =>
-    d.toLocaleDateString("en-US", { month: "short", day: "numeric", ...(year && { year: "numeric" }) });
+    d.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        ...(year && { year: "numeric" }),
+    });
 
 function naiveNextMonth([y, m, d]: readonly [number, number, number]) {
     const date = new Date(y, m, d);

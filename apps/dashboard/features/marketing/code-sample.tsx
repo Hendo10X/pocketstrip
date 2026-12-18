@@ -8,15 +8,38 @@ type Token = [kind: "plain" | "comment" | "string" | "keyword", text: string];
 
 /** One line per array; strings in purple, comments recede. */
 const LINES: Token[][] = [
-    [["keyword", "import"], ["plain", " { Pocket } "], ["keyword", "from"], ["string", ' "@pocketstrip/sdk"'], ["plain", ";"]],
+    [
+        ["keyword", "import"],
+        ["plain", " { Pocket } "],
+        ["keyword", "from"],
+        ["string", ' "@pocketstrip/sdk"'],
+        ["plain", ";"],
+    ],
     [],
-    [["keyword", "const"], ["plain", " pocket = "], ["keyword", "new"], ["plain", " Pocket({ apiKey: process.env.POCKETSTRIP_KEY });"]],
+    [
+        ["keyword", "const"],
+        ["plain", " pocket = "],
+        ["keyword", "new"],
+        ["plain", " Pocket({ apiKey: process.env.POCKETSTRIP_KEY });"],
+    ],
     [],
     [["comment", "// Send a customer to your provider's checkout"]],
-    [["keyword", "const"], ["plain", " { checkoutUrl } = "], ["keyword", "await"], ["plain", " pocket.checkout({ customerId, planId });"]],
+    [
+        ["keyword", "const"],
+        ["plain", " { checkoutUrl } = "],
+        ["keyword", "await"],
+        ["plain", " pocket.checkout({ customerId, planId });"],
+    ],
     [],
     [["comment", "// Anywhere in your app: may they use this?"]],
-    [["keyword", "const"], ["plain", " { hasAccess, limit } = "], ["keyword", "await"], ["plain", " pocket.access(customerId, "], ["string", '"seats"'], ["plain", ");"]],
+    [
+        ["keyword", "const"],
+        ["plain", " { hasAccess, limit } = "],
+        ["keyword", "await"],
+        ["plain", " pocket.access(customerId, "],
+        ["string", '"seats"'],
+        ["plain", ");"],
+    ],
 ];
 
 const TONE = {
@@ -53,7 +76,11 @@ export function CodeSample() {
                 </pre>
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2">
-                <button type="button" onClick={copy} className={buttonVariants({ variant: "secondary" })}>
+                <button
+                    type="button"
+                    onClick={copy}
+                    className={buttonVariants({ variant: "secondary" })}
+                >
                     Copy example
                 </button>
                 <Link href="/sign-up" className={buttonVariants({ variant: "secondary" })}>

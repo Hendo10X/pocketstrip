@@ -17,10 +17,34 @@ const OUTCOME: Record<Outcome, { dot: string; label: (text: string) => string }>
 type Delivery = { id: number; time: string; event: string; outcome: Outcome; text: string };
 
 const INITIAL: Delivery[] = [
-    { id: 1, time: "09:12:04", event: "checkout.session.completed", outcome: "trial", text: "Trial started for Ada" },
-    { id: 2, time: "09:40:51", event: "invoice.paid", outcome: "recorded", text: "Renewal recorded for Grace" },
-    { id: 3, time: "10:02:17", event: "invoice.payment_failed", outcome: "failed", text: "Alan marked past due" },
-    { id: 4, time: "10:31:09", event: "invoice.paid", outcome: "recorded", text: "Alan back to active" },
+    {
+        id: 1,
+        time: "09:12:04",
+        event: "checkout.session.completed",
+        outcome: "trial",
+        text: "Trial started for Ada",
+    },
+    {
+        id: 2,
+        time: "09:40:51",
+        event: "invoice.paid",
+        outcome: "recorded",
+        text: "Renewal recorded for Grace",
+    },
+    {
+        id: 3,
+        time: "10:02:17",
+        event: "invoice.payment_failed",
+        outcome: "failed",
+        text: "Alan marked past due",
+    },
+    {
+        id: 4,
+        time: "10:31:09",
+        event: "invoice.paid",
+        outcome: "recorded",
+        text: "Alan back to active",
+    },
 ];
 
 /** A provider retrying a delivery it already made: PocketStrip records it once. */
@@ -60,7 +84,10 @@ export function WebhookLog() {
                                 <span className="col-span-2 flex items-center gap-2 text-[13px] sm:col-span-1">
                                     <span
                                         aria-hidden
-                                        className={cn("size-2 shrink-0 rounded-full", OUTCOME[row.outcome].dot)}
+                                        className={cn(
+                                            "size-2 shrink-0 rounded-full",
+                                            OUTCOME[row.outcome].dot,
+                                        )}
                                     />
                                     {OUTCOME[row.outcome].label(row.text)}
                                 </span>

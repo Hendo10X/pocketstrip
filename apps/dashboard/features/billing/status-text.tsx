@@ -11,20 +11,30 @@ const DOT = {
 /** A status as a small dot and plain words — no capsule, no tag. */
 export function StatusText({
     status,
+    size = "sm",
     className,
 }: {
     status: BillingStatus;
+    size?: "sm" | "lg";
     className?: string;
 }) {
     const { label, tone } = describeStatus(status);
     return (
         <span
             className={cn(
-                "inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap",
+                "inline-flex items-center whitespace-nowrap",
+                size === "sm" ? "gap-1.5 text-[13px]" : "gap-2.5 font-serif text-[22px]",
                 className,
             )}
         >
-            <span className={cn("size-1.5 shrink-0 rounded-full", DOT[tone])} aria-hidden />
+            <span
+                className={cn(
+                    "shrink-0 rounded-full",
+                    size === "sm" ? "size-1.5" : "size-2.5",
+                    DOT[tone],
+                )}
+                aria-hidden
+            />
             {label}
         </span>
     );

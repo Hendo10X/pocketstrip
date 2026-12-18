@@ -11,14 +11,13 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 const SECTIONS = [
     { id: "revenue", label: "Revenue" },
-    { id: "renewals", label: "Renewals" },
+    { id: "lifecycle", label: "Lifecycle" },
     { id: "access", label: "Access" },
     { id: "webhooks", label: "Webhooks" },
-    { id: "providers", label: "Providers" },
+    { id: "faq", label: "Questions" },
 ] as const;
 
-const linkClass =
-    "text-muted-foreground transition-colors duration-150 hover:text-foreground";
+const linkClass = "text-muted-foreground transition-colors duration-150 hover:text-foreground";
 
 /** A sticky top bar: logo, section links in the middle, account actions on the right. */
 export function SiteNav() {
@@ -40,7 +39,10 @@ export function SiteNav() {
                 <div className="flex items-center justify-end gap-1">
                     <Link
                         href="/sign-in"
-                        className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden sm:inline-flex")}
+                        className={cn(
+                            buttonVariants({ variant: "ghost", size: "sm" }),
+                            "hidden sm:inline-flex",
+                        )}
                     >
                         Sign in
                     </Link>

@@ -13,7 +13,11 @@ const MAX = 14000;
 const TICKS = [0, 5000, 10000];
 
 const dollars = (n: number) =>
-    new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+    new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0,
+    }).format(n);
 const compact = (n: number) => (n === 0 ? "$0" : `$${n / 1000}K`);
 
 export function RevenueChart() {
@@ -92,8 +96,15 @@ export function RevenueChart() {
             </div>
             <div className="mt-2 flex pl-10 text-[13px] text-muted-foreground">
                 {MRR.map((_, i) => (
-                    <span key={i} className="flex flex-1 justify-center whitespace-nowrap tabular-nums">
-                        {(i + 1) % 4 === 0 ? `Wk ${i + 1}` : (i + 1) % 2 === 0 && <span className="hidden sm:inline">Wk {i + 1}</span>}
+                    <span
+                        key={i}
+                        className="flex flex-1 justify-center whitespace-nowrap tabular-nums"
+                    >
+                        {(i + 1) % 4 === 0
+                            ? `Wk ${i + 1}`
+                            : (i + 1) % 2 === 0 && (
+                                  <span className="hidden sm:inline">Wk {i + 1}</span>
+                              )}
                     </span>
                 ))}
             </div>
